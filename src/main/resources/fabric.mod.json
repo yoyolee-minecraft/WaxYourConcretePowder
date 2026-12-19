@@ -10,6 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/yoyolee-minecraft/WaxYourConcretePowder"
 	},
+	"icon": "assets/waxyourconcretepowder/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

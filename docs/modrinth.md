@@ -1,105 +1,79 @@
 # Wax Your Concrete Powder
 
-Wax concrete powder with honeycomb, just like copper. Waxed powder never hardens into concrete, no matter how much water touches it.
+Concrete powder has a soft, sandy look that builders love, but a single drop of water turns it into concrete. Wax it with honeycomb, and it stays powder for good.
 
-**Server-side only.** Players can join with a vanilla client, nothing to install.
+## Wax it like copper
 
-## Features
+Right-click concrete powder with **honeycomb** to wax it. You get the same sound and wax particles as waxing copper.
 
-| Action | Result |
-|---|---|
-| Right-click concrete powder with **honeycomb** | Waxes it (uses 1 honeycomb, free in Creative) |
-| Right-click waxed powder with **honeycomb** | Shows "already waxed" above the hotbar, nothing is used |
-| Right-click waxed powder with an **axe** | Removes the wax (uses 1 durability) |
-| **Dispenser** with honeycomb facing concrete powder | Waxes it automatically |
+Changed your mind? Scrape the wax off with an **axe**, and the powder hardens in water as usual.
 
-Waxed concrete powder:
+Not sure whether a block is waxed? Right-click it with honeycomb. If it is already waxed, a message tells you so and no honeycomb is used.
 
-- Stays powder next to water, under flowing water, and when it falls into water
-- Still obeys gravity, and keeps its wax while falling. In water it sinks to the bottom like sand
-- Keeps its wax when pushed or pulled by pistons
-- Drops a **waxed item** when mined or blown up. Place it again and it is still waxed, even right next to water or inside it
-- Works on concrete powder that already exists in your world, no conversion needed
+Waxing a whole wall? Put honeycomb in a **dispenser** and let it do the work.
 
-Waxing plays the vanilla wax sounds and particles, so every player sees and hears it.
+## Water can't touch it
 
-## Server-side only
+Waxed concrete powder stays powder:
 
-The mod keeps all of its data on the server, so vanilla clients can join, wax and unwax.
+- next to water
+- under flowing water
+- when it falls into a lake. It sinks to the bottom like sand and lands as waxed powder
 
-For singleplayer, install it (with Fabric API) on your own game, because singleplayer runs its own server.
+## It still behaves like powder
 
-## Safe to remove
+- It still falls when there is nothing underneath, and keeps its wax on the way down
+- Pistons can push and pull it without losing the wax
+- Mine it and you get a **waxed item** back. Place it again, even right next to water or underwater, and it is still waxed
+- Any concrete powder already in your world can be waxed
 
-Waxed powder is still the vanilla concrete powder block. The wax is stored separately in the chunk data. If you remove the mod:
+## Build ideas
 
-- Your world loads normally and no blocks disappear
-- Waxed powder becomes normal powder and hardens in water again
-- Waxed items in inventories keep their label and stack only with each other. Place one and mine it again to get a normal item back
+- Colorful seabeds and riverbeds in all 16 colors
+- Beaches and sand art that meet the water
+- Fountains, aquariums and pools lined with soft powder texture
 
 ## Good to know
 
-- Waxed and unwaxed powder look the same, because a vanilla client cannot draw a difference. Right-click with honeycomb to check
-- The "already waxed" message follows the player's game language (English, 繁體中文 or 简体中文). The label on waxed items is always "已上蠟 (Waxed)"
-- Picking a waxed block with middle-click in Creative gives a normal item
-
-## Requirements
-
-- Minecraft 26.3
-- Fabric Loader 0.20.1 or newer
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- Java 25
+Waxed and unwaxed powder look the same. Right-click with honeycomb whenever you want to check.
 
 ---
 
 # 繁體中文
 
-用蜂巢幫混凝土粉末上蠟，操作方式和幫銅上蠟一樣。上蠟後的粉末碰到水也不會變成混凝土。
+混凝土粉末有一種柔和、像沙子的質感，很適合拿來建築，可是只要碰到一滴水就會變成混凝土。用蜂巢幫它上蠟，它就會一直維持粉末。
 
-**只需要裝在伺服器上**，玩家用原版客戶端就能進入遊玩。
+## 像銅一樣上蠟
 
-## 功能
+拿**蜂巢**右鍵混凝土粉末就能上蠟，音效和粒子都跟幫銅上蠟一樣。
 
-| 操作 | 結果 |
-|---|---|
-| 拿**蜂巢**右鍵混凝土粉末 | 上蠟，消耗 1 個蜂巢（創造模式不消耗） |
-| 拿**蜂巢**右鍵已上蠟的粉末 | 快捷欄上方顯示「已經上蠟」，不消耗 |
-| 拿**斧頭**右鍵已上蠟的粉末 | 除蠟，扣 1 點耐久 |
-| 裝蜂巢的**發射器**面對粉末 | 自動上蠟 |
+想改回來？用**斧頭**刮掉蠟，粉末碰到水就會照常變成混凝土。
 
-上蠟後的混凝土粉末：
+不確定有沒有上過蠟？拿蜂巢右鍵看看。已經上蠟的話會跳出提示，也不會消耗蜂巢。
 
-- 旁邊有水、水流過來、掉進水裡，都維持粉末
-- 一樣會受重力掉落，掉落中仍保有蠟，掉進水裡會像沙子一樣沉到底
-- 被活塞推動或拉動，蠟會跟著移動
-- 挖掉或被炸掉時，掉出**帶著蠟的物品**，放回去仍是已上蠟，放在水邊或水裡也一樣
-- 世界中原本就有的混凝土粉末也能上蠟，不需要轉換存檔
+要幫一整面牆上蠟？把蜂巢放進**發射器**，交給它來做。
 
-上蠟和除蠟會播放原版的音效與粒子，所有玩家都看得到、聽得到。
+## 不怕水
 
-## 只需要裝在伺服器
+上蠟後的混凝土粉末會一直維持粉末：
 
-所有資料都存在伺服器，原版客戶端可以直接連線、上蠟、除蠟。
+- 旁邊有水
+- 水流過來
+- 掉進湖裡：會像沙子一樣沉到湖底，落地後仍是已上蠟
 
-單人遊戲本身就會開一個內建伺服器，所以要在自己的遊戲裡安裝本模組和 Fabric API。
+## 其他行為和粉末一樣
 
-## 可以放心移除
+- 下方沒有支撐時一樣會掉落，掉落時仍保有蠟
+- 活塞可以推動或拉動它，蠟會跟著移動
+- 挖掉會拿到**帶著蠟的物品**，放回去仍是已上蠟，放在水邊或水裡也一樣
+- 世界中原本就有的混凝土粉末都能上蠟
 
-已上蠟的粉末仍是原版的混凝土粉末方塊，蠟另外存在區塊資料裡。移除模組後：
+## 建築點子
 
-- 世界正常讀取，方塊不會消失
-- 已上蠟的粉末變回一般粉末，碰到水就照原版變成混凝土
-- 背包裡帶著蠟的物品會保留說明文字，只能和同樣的物品堆疊；放下再挖起來，就會變回一般物品
+- 用 16 種顏色鋪出繽紛的海底與河床
+- 跟水相接的沙灘和沙畫
+- 用粉末質感鋪設的噴泉、水族箱和泳池
 
-## 注意事項
+## 小提醒
 
-- 原版客戶端畫不出差異，已上蠟和沒上蠟的粉末外觀相同，可以拿蜂巢右鍵確認
-- 「已經上蠟」的提示會依玩家的遊戲語言顯示繁體中文、簡體中文或英文；物品上的說明文字固定是「已上蠟 (Waxed)」
-- 創造模式用滑鼠中鍵選取已上蠟的方塊，拿到的是一般物品
-
-## 需求
-
-- Minecraft 26.3
-- Fabric Loader 0.20.1 以上
-- [Fabric API](https://modrinth.com/mod/fabric-api)
-- Java 25
+已上蠟和沒上蠟的粉末外觀相同，隨時可以拿蜂巢右鍵確認。
