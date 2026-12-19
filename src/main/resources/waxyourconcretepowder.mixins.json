@@ -3,6 +3,8 @@
 	"package": "com.yoyolee.waxyourconcretepowder.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BlockBehaviourMixin",
+		"BlockItemMixin",
 		"ConcretePowderBlockMixin",
 		"FallingBlockEntityMixin",
 		"LevelChunkMixin",

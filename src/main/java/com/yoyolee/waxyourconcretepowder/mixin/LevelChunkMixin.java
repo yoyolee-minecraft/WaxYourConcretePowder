@@ -35,8 +35,12 @@ abstract class LevelChunkMixin {
 		BlockState oldState = original.call(section, x, y, z, state);
 		if (oldState != state && !this.level.isClientSide()) {
 			boolean blockChanged = !oldState.is(state.getBlock());
-			if (WaxRules.shouldClearMark(blockChanged, WaxedPowder.isPowder(oldState), oldState.is(Blocks.MOVING_PISTON), WaxedPowder.isPowder(state))) {
-				WaxedPowder.unmarkInChunk((LevelChunk) (Object) this, pos);
+			boolean oldIsPowder = WaxedPowder.isPowder(oldState);
+			if (WaxRules.shouldClearMark(blockChanged, oldIsPowder, oldState.is(Blocks.MOVING_PISTON), WaxedPowder.isPowder(state))
+					&& WaxedPowder.unmarkInChunk((LevelChunk) (Object) this, pos)
+					&& oldIsPowder) {
+				// 玩家挖掘時，掉落物在方塊移除之後才計算，先記下來讓掉落物帶著蠟。
+				WaxedPowder.recordRemoved(this.level, pos);
 			}
 		}
 

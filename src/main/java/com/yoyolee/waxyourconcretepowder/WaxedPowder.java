@@ -1,5 +1,10 @@
 package com.yoyolee.waxyourconcretepowder;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
@@ -8,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.ConcretePowderBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -91,15 +97,17 @@ public final class WaxedPowder {
 		}
 	}
 
-	public static void unmarkInChunk(AttachmentTarget chunk, BlockPos pos) {
+
+	/** 移除標記；原本有標記才回傳 true。 */
+	public static boolean unmarkInChunk(AttachmentTarget chunk, BlockPos pos) {
 		WaxedPositions current = chunk.getAttached(CHUNK);
 		if (current == null) {
-			return;
+			return false;
 		}
 
 		WaxedPositions next = current.without(pos.asLong());
 		if (next == current) {
-			return;
+			return false;
 		}
 
 		if (next.isEmpty()) {
@@ -107,6 +115,30 @@ public final class WaxedPowder {
 		} else {
 			chunk.setAttached(CHUNK, next);
 		}
+
+		return true;
+	}
+
+	/**
+	 * 玩家挖掉方塊時，原版會先把方塊移除，再計算掉落物，計算時標記已經清掉了。
+	 * 所以清除已上蠟粉末的標記時，先記在這裡，同一個 tick 內計算掉落物還查得到。
+	 * 每個 tick 結束時清空，只在伺服器執行緒使用。
+	 */
+	private static final Map<ServerLevel, Set<Long>> REMOVED_THIS_TICK = new WeakHashMap<>();
+
+	public static void recordRemoved(Level level, BlockPos pos) {
+		if (level instanceof ServerLevel serverLevel) {
+			REMOVED_THIS_TICK.computeIfAbsent(serverLevel, ignored -> new HashSet<>()).add(pos.asLong());
+		}
+	}
+
+	public static boolean wasRemovedThisTick(ServerLevel level, BlockPos pos) {
+		Set<Long> removed = REMOVED_THIS_TICK.get(level);
+		return removed != null && removed.contains(pos.asLong());
+	}
+
+	static void clearRemovedThisTick() {
+		REMOVED_THIS_TICK.clear();
 	}
 
 	/** 只回傳伺服端已載入的區塊，不會觸發區塊載入。 */

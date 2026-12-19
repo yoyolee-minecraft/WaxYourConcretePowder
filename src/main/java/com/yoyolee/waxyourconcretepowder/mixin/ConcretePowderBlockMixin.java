@@ -2,10 +2,13 @@ package com.yoyolee.waxyourconcretepowder.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.yoyolee.waxyourconcretepowder.WaxedItem;
 import com.yoyolee.waxyourconcretepowder.WaxedPowder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ConcretePowderBlock;
@@ -34,6 +37,25 @@ abstract class ConcretePowderBlockMixin {
 		}
 
 		return touchesLiquid;
+	}
+
+	/**
+	 * 放下帶著蠟的粉末物品時，就算旁邊有水或直接放進水裡，也維持粉末。
+	 * 物品元件會同步到客戶端，裝了模組的客戶端也能正確預測。
+	 */
+	@WrapOperation(
+			method = "getStateForPlacement",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/level/block/ConcretePowderBlock;shouldSolidify(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+	private boolean waxyourconcretepowder$placeWaxedItem(
+			BlockGetter level, BlockPos pos, BlockState replacedBlock, Operation<Boolean> original,
+			@Local(argsOnly = true) BlockPlaceContext context) {
+		if (WaxedItem.isWaxed(context.getItemInHand())) {
+			return false;
+		}
+
+		return original.call(level, pos, replacedBlock);
 	}
 
 	/**
