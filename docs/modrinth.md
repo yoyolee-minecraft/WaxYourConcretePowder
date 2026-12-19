@@ -1,3 +1,5 @@
+<!-- Modrinth summary: Use honeycomb to protect your concrete powder from getting wet! -->
+
 # Wax Your Concrete Powder
 
 Concrete powder has a soft, sandy look that builders love, but a single drop of water turns it into concrete. Wax it with honeycomb, and it stays powder for good.

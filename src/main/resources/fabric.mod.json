@@ -3,7 +3,7 @@
 	"id": "waxyourconcretepowder",
 	"version": "${version}",
 	"name": "Wax Your Concrete Powder",
-	"description": "Wax concrete powder with honeycomb so it no longer hardens in water. Server-side only: clients do not need the mod.",
+	"description": "Use honeycomb to protect your concrete powder from getting wet!",
 	"authors": [
 		"yoyolee"
 	],
