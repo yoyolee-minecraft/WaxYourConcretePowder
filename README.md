@@ -6,9 +6,9 @@ Minecraft 26.3 的 Fabric 模組：用蜂巢幫混凝土粉末上蠟，上蠟後
 
 | 項目 | 版本 |
 |---|---|
-| Minecraft | 26.3 |
+| Minecraft | 26.3、26.4、26.4.1 |
 | Fabric Loader | 0.20.1 以上 |
-| Fabric API | 0.170.0+26.3 |
+| Fabric API | 對應 Minecraft 版本的 Fabric API |
 | Java | 25 |
 
 **只需要裝在伺服器上**，玩家用原版客戶端就能連線、上蠟、除蠟。
@@ -56,8 +56,16 @@ Minecraft 26.3 的 Fabric 模組：用蜂巢幫混凝土粉末上蠟，上蠟後
 
 ## 建置
 
+每個 Minecraft 版本各有一個 jar，用 `-Pmc` 指定要建置的版本（預設 26.3）：
+
 ```bash
-./gradlew build
+./gradlew build -Pmc=26.3
 ```
 
-產出的模組在 `build/libs/waxyourconcretepowder-<版本>.jar`。`./gradlew build` 也會執行單元測試（`src/test`），測試涵蓋座標清單的增刪查詢、存檔格式、物品標記的讀寫，以及標記清除規則和語言選擇。
+```bash
+./gradlew build -Pmc=26.4
+```
+
+產出的模組在 `build/libs/waxyourconcretepowder-<模組版本>+<Minecraft 版本>.jar`。26.4 的 jar 同時支援 26.4 和 26.4.1。
+
+各版本使用的 Minecraft 與 Fabric API 版本寫在 `versions/<版本>.properties`。兩個版本 API 不同的程式碼（目前只有發射器）放在 `src/mc/<版本>/java`，其餘程式碼共用。`./gradlew build` 也會執行單元測試（`src/test`），測試涵蓋座標清單的增刪查詢、存檔格式、物品標記的讀寫，以及標記清除規則和語言選擇。

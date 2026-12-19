@@ -2,8 +2,34 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+// 要建置哪個 Minecraft 版本：讀取 versions/<mc>.properties，用 -Pmc=26.4 切換。
+// 個別數值也能用 -Pminecraft_version=... 之類的參數覆寫。
+def target = providers.gradleProperty('mc').get()
+def targetFile = file("versions/${target}.properties")
+if (!targetFile.exists()) {
+	throw new GradleException("Unknown Minecraft target '${target}': ${targetFile} does not exist")
+}
+def targetProps = new Properties()
+targetFile.withInputStream { targetProps.load(it) }
+def targetProp = { String key -> providers.gradleProperty(key).getOrElse(targetProps.getProperty(key)) }
+
+def minecraftVersion = targetProp('minecraft_version')
+def fabricApiVersion = targetProp('fabric_api_version')
+def minecraftRange = targetProp('minecraft_range')
+
+version = "${project.mod_version}+${target}"
+
 base {
 	archivesName = project.name
+}
+
+// 各版本 API 不同的程式碼（目前只有發射器）放在 src/mc/<mc>/java。
+sourceSets {
+	main {
+		java {
+			srcDir "src/mc/${target}/java"
+		}
+	}
 }
 
 repositories {
@@ -11,9 +37,9 @@ repositories {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${minecraftVersion}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
 
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -23,9 +49,10 @@ dependencies {
 processResources {
 	def version = project.version
 	inputs.property "version", version
+	inputs.property "minecraftRange", minecraftRange
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "minecraft_range": minecraftRange
 	}
 }
 

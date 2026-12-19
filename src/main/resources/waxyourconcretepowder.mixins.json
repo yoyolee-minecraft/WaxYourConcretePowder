@@ -6,6 +6,7 @@
 		"BlockBehaviourMixin",
 		"BlockItemMixin",
 		"ConcretePowderBlockMixin",
+		"DispenserBlockMixin",
 		"FallingBlockEntityMixin",
 		"LevelChunkMixin",
 		"PistonBaseBlockMixin",
