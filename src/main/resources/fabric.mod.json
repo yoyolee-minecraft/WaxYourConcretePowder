@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "waxyourconcretepowder",
+	"version": "${version}",
+	"name": "Wax Your Concrete Powder",
+	"description": "Wax concrete powder with honeycomb so it no longer hardens in water. Server-side only: clients do not need the mod.",
+	"authors": [
+		"yoyolee"
+	],
+	"contact": {
+		"sources": "https://github.com/yoyolee-minecraft/WaxYourConcretePowder"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.yoyolee.waxyourconcretepowder.WaxYourConcretePowder"
+		]
+	},
+	"mixins": [
+		"waxyourconcretepowder.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
